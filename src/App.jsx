@@ -4,6 +4,7 @@ import StaffFilter from './components/StaffFilter';
 import AgendaTimeline from './components/AgendaTimeline';
 import FloatingActionButton from './components/FloatingActionButton';
 import { mockData } from './data/mock_data';
+import { GoogleLogin } from '@react-oauth/google';
 
 function App() {
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -23,6 +24,7 @@ function App() {
   };
 
   return (
+    
     <div className="flex flex-col h-screen bg-gray-50 text-gray-900 front-inter">
       {/* Header */}
       <header className="bg-white shadow-sm z-10">
@@ -34,7 +36,17 @@ function App() {
             </svg>
           </button>
         </div>
-        
+        <header className="p-4 border-b flex justify-between items-center bg-white">
+  <h1 className="text-xl font-bold text-gray-800">Agenda Pelu</h1>
+  <GoogleLogin
+    onSuccess={credentialResponse => {
+      console.log("Login exitoso:", credentialResponse);
+    }}
+    onError={() => {
+      console.log('Login fallido');
+    }}
+  />
+</header>
         {/* Date Selector */}
         <DateSelector 
           selectedDate={selectedDate} 
