@@ -25,7 +25,7 @@ const AgendaTimeline = ({ appointments, onAppointmentClick }) => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 py-2 bg-gray-50 pb-20"> {/* pb-20 for FAB space */}
+    <div className="flex-1 px-4 py-2 bg-gray-50 pb-20"> {/* pb-20 for FAB space */}
       {hours.map((hour) => {
         const appointmentsInHour = getAppointmentsForHour(hour);
         const timeLabel = `${hour}:00`;
